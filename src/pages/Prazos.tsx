@@ -8,14 +8,14 @@ import { Accordion, Badge, Breadcrumbs, CheckList, SectionHeading, WhatsAppLink 
 
 const IRPF_FAQ = [
   {
-    question: "Quem precisa declarar o Imposto de Renda 2026?",
+    question: "Quem precisava declarar o Imposto de Renda 2026?",
     answer:
-      "A obrigatoriedade depende de fatores como rendimentos, bens, atividades rurais e outras situações previstas na Receita Federal. O prazo divulgado pelo escritório é de 23/03 a 29/05/2026. Se você tem dúvida sobre a sua situação, fale com a nossa equipe para uma orientação individual.",
+      "A obrigatoriedade em 2026 dependeu de fatores como rendimentos, bens, atividades rurais e outras situações previstas na Receita Federal. O prazo da Receita Federal foi de 23/03 a 29/05/2026. Se você tem dúvida sobre como ficou a sua situação naquele ano, fale com a nossa equipe para uma orientação individual.",
   },
   {
-    question: "O que acontece se eu perder o prazo do IRPF?",
+    question: "O que acontece se eu perdi o prazo do IRPF 2026?",
     answer:
-      "A entrega fora do prazo pode gerar penalidade e outras consequências. Por isso, a recomendação é organizar os documentos com antecedência e procurar orientação o quanto antes. Cada caso precisa ser analisado por um contador.",
+      "Quem perdeu o prazo em 2026 deve procurar orientação o quanto antes: a entrega fora do prazo pode gerar penalidade e outras consequências. Cada caso precisa ser analisado por um contador.",
   },
   {
     question: "Como a Classe A pode ajudar com os prazos da minha empresa?",
@@ -27,9 +27,9 @@ const IRPF_FAQ = [
 const PRAZOS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Prazos fiscais 2026 — Classe A Contabilidade",
+  name: "Prazos fiscais 2026 (encerrado) — Classe A Contabilidade",
   description:
-    "Calendário de prazos fiscais de 2026 da Classe A Contabilidade, com destaque para o IRPF 2026 (23/03 a 29/05/2026) e captura de lembretes por e-mail e WhatsApp.",
+    "Calendário histórico de prazos fiscais de 2026 (encerrado), com destaque para o IRPF 2026 (23/03 a 29/05/2026, prazo da Receita Federal) e captura de lembretes por e-mail e WhatsApp.",
   inLanguage: "pt-BR",
   isPartOf: { "@id": `${SITE.url}/#site` },
   about: { "@id": `${SITE.url}/#organizacao` },
@@ -41,7 +41,7 @@ const PRAZOS_JSON_LD = {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     description:
-      "Prazo divulgado pela Classe A Contabilidade para a entrega da declaração do Imposto de Renda 2026: de 23/03 a 29/05/2026.",
+      "Prazo da Receita Federal para a entrega da declaração do Imposto de Renda 2026 (histórico, encerrado em 29/05/2026): de 23/03 a 29/05/2026.",
     location: {
       "@type": "Place",
       name: "Classe A Contabilidade — Unidade Dracena",
@@ -84,8 +84,8 @@ function downloadIcs() {
     "DTSTAMP:20260101T090000Z",
     "DTSTART;VALUE=DATE:20260323",
     "DTEND;VALUE=DATE:20260530",
-    "SUMMARY:IRPF 2026 — prazo de entrega (Classe A Contabilidade)",
-    "DESCRIPTION:Prazo divulgado pela Classe A Contabilidade para a entrega do IRPF 2026: de 23/03 a 29/05/2026.",
+    "SUMMARY:IRPF 2026 — prazo histórico encerrado (Receita Federal)",
+    "DESCRIPTION:Arquivo histórico. Prazo da Receita Federal para a entrega do IRPF 2026: de 23/03 a 29/05/2026 (encerrado).",
     "LOCATION:Classe A Contabilidade — Junqueirópolis/SP e Dracena/SP",
     "END:VEVENT",
     "END:VCALENDAR",
@@ -95,7 +95,7 @@ function downloadIcs() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "prazo-irpf-2026-classe-a.ics";
+  link.download = "prazo-irpf-2026-historico-classe-a.ics";
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -133,9 +133,9 @@ function FormField({
 
 export default function PrazosPage() {
   useSeo({
-    title: "Prazos fiscais 2026 e IRPF | Classe A Contabilidade em Junqueirópolis e Dracena",
+    title: "Prazos fiscais 2026 (encerrado) e IRPF | Classe A Contabilidade em Junqueirópolis e Dracena",
     description:
-      "Calendário de prazos fiscais de 2026 da Classe A Contabilidade. IRPF 2026: 23/03 a 29/05/2026. Receba lembretes por e-mail ou WhatsApp e organize as obrigações da sua empresa.",
+      "Calendário histórico de prazos fiscais de 2026 (encerrado). IRPF 2026, prazo da Receita Federal: 23/03 a 29/05/2026. Receba lembretes por e-mail ou WhatsApp e organize as obrigações da sua empresa.",
     path: "/prazos-fiscais",
     jsonLd: PRAZOS_JSON_LD,
   });
@@ -201,14 +201,23 @@ export default function PrazosPage() {
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
             <div className="animate-fade-up">
               <Badge tone="gold" icon="calendar">
-                Calendário 2026
+                Calendário 2026 (encerrado)
               </Badge>
               <h1 className="mt-5 text-[2.2rem] leading-[1.08] font-semibold text-navy-900 sm:text-5xl">
-                Prazos fiscais de 2026, sem sustos.
+                Prazos fiscais de 2026 — calendário encerrado.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">
-                O prazo do IRPF 2026 divulgado pelo escritório é de 23/03 a 29/05/2026. Acompanhe as datas confirmadas e
-                receba lembretes para organizar a sua empresa com antecedência.
+                O prazo do IRPF 2026, definido pela Receita Federal, foi de 23/03 a 29/05/2026 e está encerrado. Abaixo
+                está o calendário histórico de 2026; consulte a página oficial{" "}
+                <a
+                  href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-navy-800 underline decoration-gold-500 underline-offset-2"
+                >
+                  Meu Imposto de Renda, da Receita Federal
+                </a>{" "}
+                para as orientações oficiais.
               </p>
               <div className="mt-6 flex flex-col gap-2 sm:flex-row">
                 <WhatsAppLink
@@ -226,7 +235,7 @@ export default function PrazosPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-navy-900/20 bg-white/80 px-6 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900/40 hover:bg-white"
                 >
                   <Icon name="calendar" size={16} />
-                  Adicionar o IRPF ao calendário
+                  Baixar arquivo histórico do IRPF 2026 (.ics)
                 </button>
               </div>
             </div>
@@ -247,7 +256,7 @@ export default function PrazosPage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-cream-50 px-3 py-1.5 text-xs font-medium text-navy-800">
                   <Icon name="file" size={13} className="text-gold-600" />
-                  Divulgado pelo escritório
+                  Fonte: Receita Federal
                 </span>
               </div>
             </div>
@@ -261,11 +270,11 @@ export default function PrazosPage() {
             <div className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="eyebrow text-gold-600">Calendário do escritório</p>
-                  <h2 className="mt-1.5 text-2xl font-semibold text-navy-900">Prazos de 2026</h2>
+                  <p className="eyebrow text-gold-600">Calendário histórico</p>
+                  <h2 className="mt-1.5 text-2xl font-semibold text-navy-900">Prazos de 2026 (encerrado)</h2>
                 </div>
                 <Badge tone="success" icon="check">
-                  1 prazo confirmado
+                  1 prazo histórico
                 </Badge>
               </div>
 
@@ -285,12 +294,12 @@ export default function PrazosPage() {
                       </div>
                     </div>
                     <Badge tone="success" icon="check">
-                      Confirmado
+                      Encerrado
                     </Badge>
                   </div>
                   <p className="mt-3 text-sm leading-6 text-muted">
-                    Prazo divulgado pelo escritório para a entrega da declaração do IRPF 2026. Organize documentos e
-                    informe-se sobre a sua situação.
+                    Prazo da Receita Federal para a entrega da declaração do IRPF 2026, encerrado em 29/05/2026. Este
+                    item é histórico; quem não entregou em 2026 deve procurar orientação sobre a sua situação.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button
@@ -299,7 +308,7 @@ export default function PrazosPage() {
                       className="inline-flex items-center gap-2 rounded-full border border-navy-900/15 bg-white px-4 py-2 text-xs font-semibold text-navy-900 transition-colors hover:border-navy-900/30"
                     >
                       <Icon name="calendar" size={14} />
-                      Adicionar ao calendário
+                      Baixar .ics histórico (2026)
                     </button>
                     <WhatsAppLink
                       unit="dracena"
@@ -319,8 +328,9 @@ export default function PrazosPage() {
 
               <p className="mt-4 flex items-start gap-2 rounded-xl bg-cream-50 p-3 text-xs leading-5 text-muted">
                 <Icon name="info" size={14} className="mt-0.5 shrink-0 text-gold-600" />
-                Este calendário é informativo e não substitui a análise das obrigações específicas da sua empresa.
-                Fale com a equipe para receber o calendário completo do seu regime tributário.
+                Os prazos de 2026 exibidos são históricos e estão encerrados. Este calendário é informativo e não
+                substitui a análise das obrigações específicas da sua empresa. Fale com a equipe para receber o
+                calendário completo do seu regime tributário.
               </p>
             </div>
 
