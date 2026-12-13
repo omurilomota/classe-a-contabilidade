@@ -233,7 +233,7 @@ export const DEADLINES: Deadline[] = [
     id: "irpf-2026",
     title: "Declaração do Imposto de Renda 2026",
     description:
-      "Prazo divulgado pelo escritório para a entrega da declaração do IRPF 2026. Organize documentos e informe-se sobre a sua situação.",
+      "Prazo da Receita Federal para a entrega da declaração do IRPF 2026 (histórico, encerrado em 29/05/2026). Quem não entregou em 2026 deve procurar orientação sobre a sua situação.",
     dateLabel: "23/03/2026 a 29/05/2026",
     startDate: "2026-03-23",
     endDate: "2026-05-29",
